@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>77928 Joslin Sebastian Lopez Rivera</title>
+    <script src="listremote.js" defer></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #e8f5e9, #f8fff8);
+            color: #1b4332;
+            padding: 30px 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #2d6a4f;
+            margin-bottom: 10px;
+        }
+
+        p.subtitle {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #40916c;
+        }
+
+        #button-container {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 20px;
+            margin: 6px;
+            font-weight: bold;
+            color: #fff;
+            background-color: #2d6a4f;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .btn:hover {
+            background-color: #1b4332;
+        }
+
+        .controls {
+            max-width: 1000px;
+            margin: 0 auto 20px auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .control-box {
+            background: #fff;
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+        }
+
+        .control-box label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .control-box select,
+        .control-box input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #b7d7c2;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        #summary {
+            text-align: center;
+            font-weight: bold;
+            margin: 20px 0;
+            color: #2d6a4f;
+        }
+
+        #error-message {
+            display: none;
+            max-width: 900px;
+            margin: 0 auto 20px auto;
+            background: #ffe5e5;
+            color: #b00020;
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        #remote-data-container {
+            max-width: 1100px;
+            margin: 20px auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+        }
+
+        .card img {
+            display: block;
+            margin: 0 auto 12px auto;
+            max-width: 100px;
+            border-radius: 8px;
+        }
+
+        .card p {
+            margin: 8px 0;
+            font-size: 16px;
+        }
+
+        @media (max-width: 768px) {
+            .controls {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Display Remote Data</h1>
+    <p class="subtitle">CA4 Task 4 - Accessing Remote APIs</p>
+
+    <div id="button-container">
+        <button class="btn" id="btn-countries">Load Countries</button>
+        <button class="btn" id="btn-users">Load Users</button>
+        <button class="btn" id="btn-rickmorty">Load Rick & Morty</button>
+    </div>
+
+    <div class="controls">
+        <div class="control-box">
+            <label for="regionSelect">Choose region</label>
+            <select id="regionSelect">
+                <option value="europe">Europe</option>
+                <option value="asia">Asia</option>
+                <option value="africa">Africa</option>
+                <option value="americas">Americas</option>
+                <option value="oceania">Oceania</option>
+            </select>
+        </div>
+
+        <div class="control-box">
+            <label for="rmSearch">Search Rick & Morty character</label>
+            <input type="text" id="rmSearch" placeholder="Type a name...">
+        </div>
+    </div>
+
+    <div id="summary"></div>
+    <div id="error-message"></div>
+    <div id="remote-data-container"></div>
+
+</body>
+</html>
